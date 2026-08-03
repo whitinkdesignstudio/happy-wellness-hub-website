@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healing Consultation — Happy Wellness Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#46923C;
+    --maroon-deep:#2F6B27;
+    --gold:#46923C;
+    --gold-soft:#7AB86E;
+    --footer-green:#CCE7C9;
+    --footer-green-deep:#B8DCB2;
+    --footer-text:#2E4A2E;
+    --light-green:#46923C;
+    --ivory:#FBF8F2;
+    --cream:#F1EEE1;
+    --charcoal:#231313;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Jost', sans-serif;
+    background:var(--ivory);
+    color:var(--charcoal);
+    overflow-x:hidden;
+  }
+
+  /* ================= NAVBAR ================= */
+  .site-nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 48px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(70,146,60,0.1);
+  }
+
+  .site-nav .logo{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:1px;
+    color:var(--light-green);
+    text-decoration:none;
+    white-space:nowrap;
+    transition:opacity .25s ease;
+  }
+
+  .site-nav .logo:hover{ opacity:0.85; }
+
+  .site-nav .logo span{ color:var(--light-green); }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    list-style:none;
+  }
+
+  .nav-links li{ position:relative; }
+
+  .nav-links a{
+    position:relative;
+    display:inline-block;
+    color:var(--charcoal);
+    text-decoration:none;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    opacity:0.75;
+    padding:6px 0;
+    transition:opacity .25s ease, color .25s ease;
+  }
+
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1.5px;
+    background:var(--light-green);
+    transition:width .3s ease;
+  }
+
+  .nav-links a:hover{ opacity:1; color:var(--maroon); }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-cta{
+    background:var(--light-green);
+    color:var(--footer-text) !important;
+    opacity:1 !important;
+    padding:10px 20px !important;
+    border-radius:30px;
+    font-size:11px !important;
+    letter-spacing:1px !important;
+    font-weight:600;
+    white-space:nowrap;
+    flex-shrink:0;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .nav-cta::after{ display:none; }
+  .nav-cta:hover{ background:#5DA852 !important; color:var(--footer-text) !important; transform:translateY(-1px); }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .nav-toggle span{
+    width:24px; height:2px; background:var(--maroon); display:block;
+  }
+
+  @media (max-width:960px){
+    .nav-links{
+      position:fixed;
+      top:64px; right:0;
+      background:#fff;
+      flex-direction:column;
+      align-items:flex-start;
+      width:250px;
+      padding:28px 30px;
+      gap:22px;
+      box-shadow:-6px 0 24px rgba(0,0,0,0.12);
+      transform:translateX(100%);
+      transition:transform .35s ease;
+    }
+    .nav-links.open{ transform:translateX(0); }
+    .nav-toggle{ display:flex; }
+    .nav-cta{ margin-top:4px; }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(70,146,60,0.18), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(70,146,60,0.12), transparent 50%),
+      linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon) 55%, #234d1e 100%);
+    overflow:hidden;
+    padding:120px 24px 80px;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+
+  .hero-ring{
+    position:absolute;
+    border:1px solid rgba(70,146,60,0.25);
+    border-radius:50%;
+  }
+  .hero-ring.r1{ width:520px; height:520px; top:-120px; left:-140px; }
+  .hero-ring.r2{ width:680px; height:680px; bottom:-220px; right:-180px; }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:820px;
+  }
+
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    color:var(--gold-soft);
+    font-size:13px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .hero-eyebrow span{ width:36px; height:1px; background:var(--gold-soft); display:inline-block; }
+
+  .hero-content h1{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:clamp(38px, 6vw, 72px);
+    line-height:1.15;
+    color:#fff;
+    margin-bottom:22px;
+  }
+
+  .hero-content h1 em{
+    font-style:italic;
+    color:var(--gold-soft);
+    font-weight:500;
+  }
+
+  .hero-content p{
+    font-size:17px;
+    line-height:1.75;
+    color:rgba(255,255,255,0.82);
+    max-width:600px;
+    margin:0 auto 40px;
+  }
+
+  .hero-ctas{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:16px 38px;
+    border-radius:2px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-decoration:none;
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease, color .3s ease;
+  }
+
+  .btn-primary{
+    background:var(--gold);
+    color:#fff;
+    box-shadow:0 12px 30px rgba(70,146,60,0.35);
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 36px rgba(70,146,60,0.5); }
+
+  .btn-outline{
+    border:1px solid rgba(255,255,255,0.5);
+    color:#fff;
+  }
+  .btn-outline:hover{ background:rgba(255,255,255,0.1); transform:translateY(-3px); }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:34px;
+    left:50%;
+    transform:translateX(-50%);
+    color:rgba(255,255,255,0.6);
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .scroll-cue::after{
+    content:"";
+    width:1px; height:34px;
+    background:linear-gradient(rgba(255,255,255,0.7), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse{
+    0%,100%{ opacity:0.3; }
+    50%{ opacity:1; }
+  }
+
+  /* ================= SECTION HOSTS ================= */
+  .site-section{
+    position:relative;
+    width:100%;
+  }
+
+  /* ================= FOOTER ================= */
+  footer.site-footer{
+    position:relative;
+    background:linear-gradient(160deg, var(--footer-green) 0%, var(--footer-green-deep) 100%);
+    color:var(--footer-text);
+    padding:80px 48px 30px;
+  }
+
+  .footer-grid{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+    gap:50px;
+    padding-bottom:50px;
+    border-bottom:1px solid rgba(46,74,46,0.18);
+  }
+
+  .footer-brand .logo{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:26px;
+    color:var(--light-green);
+    margin-bottom:16px;
+    display:block;
+  }
+
+  .footer-brand p{
+    font-size:14px;
+    line-height:1.75;
+    color:rgba(46,74,46,0.75);
+    max-width:320px;
+  }
+
+  .footer-social{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+  }
+  .footer-social a{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1px solid rgba(46,74,46,0.3);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--footer-text);
+    text-decoration:none;
+    transition:background .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .footer-social a svg{ width:16px; height:16px; }
+  .footer-social a:hover{
+    background:var(--light-green);
+    border-color:var(--light-green);
+    color:var(--footer-text);
+    transform:translateY(-3px);
+  }
+
+  .footer-col h4{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--light-green);
+    margin-bottom:20px;
+    letter-spacing:0.5px;
+  }
+
+  .footer-col ul{ list-style:none; }
+  .footer-col li{ margin-bottom:12px; }
+  .footer-col a{
+    color:rgba(46,74,46,0.78);
+    text-decoration:none;
+    font-size:14px;
+    transition:color .25s ease, padding-left .25s ease;
+  }
+  .footer-col a:hover{ color:var(--light-green); padding-left:4px; }
+
+  .footer-col p{
+    font-size:14px;
+    color:rgba(46,74,46,0.78);
+    line-height:1.8;
+  }
+
+  .footer-bottom{
+    max-width:1200px;
+    margin:0 auto;
+    padding-top:26px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:12.5px;
+    color:rgba(46,74,46,0.65);
+    letter-spacing:0.5px;
+  }
+  .footer-bottom a{ color:rgba(46,74,46,0.65); text-decoration:none; }
+  .footer-bottom a:hover{ color:var(--light-green); }
+
+  @media (max-width:900px){
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    .footer-grid{ grid-template-columns:1fr; }
+    footer.site-footer{ padding:60px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+  /* ===== Header dropdown menus (Wellness Resources / Healing / Consultation / Programs / Five Elements) ===== */
+  .nav-links li.nav-dropdown{ position:relative; }
+
+  .nav-dropdown-btn{
+    display:flex; align-items:center; gap:7px;
+    background:rgba(70,146,60,0.10);
+    border:none; cursor:pointer;
+    font-family:'Jost',sans-serif;
+    color:var(--charcoal);
+    font-size:12.5px; font-weight:500; letter-spacing:1.4px;
+    text-transform:uppercase; opacity:0.78;
+    padding:9px 16px; border-radius:24px;
+    transition:background .25s ease, opacity .25s ease, color .25s ease;
+  }
+  .nav-dropdown-btn svg{ width:15px; height:15px; flex:none; }
+  .nav-dropdown-btn .nav-dd-icon{ stroke:var(--maroon); fill:none; stroke-width:1.6; }
+  .nav-dropdown-btn .nav-dd-chevron{
+    stroke:var(--charcoal); fill:none; stroke-width:2;
+    transition:transform .25s ease;
+  }
+  .nav-dropdown-btn:hover,
+  .nav-dropdown-btn.is-open{
+    background:rgba(70,146,60,0.22);
+    opacity:1; color:var(--maroon);
+  }
+  .nav-dropdown-btn.is-open .nav-dd-chevron{ transform:rotate(180deg); }
+
+  .nav-dropdown-panel{
+    position:absolute;
+    top:calc(100% + 12px);
+    left:50%;
+    transform:translateX(-50%) translateY(-6px);
+    min-width:220px;
+    background:#fff;
+    border-radius:16px;
+    padding:8px;
+    box-shadow:0 22px 46px rgba(35,19,19,0.18), 0 4px 14px rgba(35,19,19,0.08);
+    display:flex; flex-direction:column;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease, visibility .2s ease;
+    z-index:1200;
+  }
+  .nav-dropdown-panel.is-open{
+    opacity:1; visibility:visible; pointer-events:auto;
+    transform:translateX(-50%) translateY(0);
+  }
+  .nav-dropdown-panel a{
+    display:block;
+    padding:11px 16px;
+    border-radius:10px;
+    font-size:14px; font-weight:500; letter-spacing:0.1px;
+    text-transform:none;
+    color:var(--charcoal); opacity:0.82;
+    text-decoration:none;
+    transition:background .18s ease, opacity .18s ease, color .18s ease;
+  }
+  .nav-dropdown-panel a::after{ display:none; }
+  .nav-dropdown-panel a:hover{
+    background:rgba(70,146,60,0.16);
+    opacity:1; color:var(--maroon);
+  }
+
+  @media (max-width:960px){
+    .nav-dropdown-btn{ width:100%; justify-content:space-between; background:transparent; opacity:0.85; padding:8px 0; }
+    .nav-dropdown-btn:hover, .nav-dropdown-btn.is-open{ background:transparent; }
+    .nav-dropdown-panel{
+      position:static;
+      transform:none !important;
+      box-shadow:none;
+      border:1px solid rgba(70,146,60,0.12);
+      margin:6px 0 4px;
+      opacity:1; visibility:visible; pointer-events:auto;
+      display:none;
+    }
+    .nav-dropdown-panel.is-open{ display:flex; }
+  }
+</style>
+
+<style>
+  .page-hero{
+    padding:150px 48px 64px;
+    text-align:center;
+    background:linear-gradient(180deg,var(--ivory) 0%,var(--cream) 100%);
+    border-bottom:1px solid rgba(70,146,60,0.08);
+  }
+  .page-hero .eyebrow{
+    font-family:'Jost',sans-serif; font-size:12px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:14px;
+  }
+  .page-hero h1{
+    font-family:'Playfair Display',serif; font-weight:600;
+    font-size:clamp(32px,5vw,52px); color:var(--maroon);
+  }
+  .page-hero h1 em{ font-style:italic; color:var(--light-green); }
+  .page-hero p{
+    max-width:580px; margin:16px auto 0; font-family:'Jost',sans-serif;
+    font-size:15px; line-height:1.7; color:rgba(35,19,19,0.72);
+  }
+  .page-quicknav{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:28px;
+  }
+  .page-quicknav a{
+    font-family:'Jost',sans-serif; font-size:12px; letter-spacing:0.6px;
+    text-transform:uppercase; color:var(--maroon); text-decoration:none;
+    border:1px solid rgba(70,146,60,0.25); padding:8px 16px; border-radius:30px;
+    transition:background .2s ease,color .2s ease;
+  }
+  .page-quicknav a:hover{ background:var(--maroon); color:#fff; }
+
+  .content-section{ padding:80px 48px; scroll-margin-top:90px; }
+  .content-section.alt{ background:var(--cream); }
+  .content-inner{ max-width:1080px; margin:0 auto; }
+  .content-head{ max-width:680px; margin-bottom:44px; }
+  .content-eyebrow{
+    font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2.5px;
+    text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px;
+  }
+  .content-title{
+    font-family:'Playfair Display',serif; font-weight:600;
+    font-size:clamp(26px,3.4vw,36px); color:var(--maroon); margin-bottom:14px;
+  }
+  .content-desc{
+    font-family:'Jost',sans-serif; font-size:15px; line-height:1.75;
+    color:rgba(35,19,19,0.75);
+  }
+  .feature-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px;
+  }
+  .feature-card{
+    background:#fff; border:1px solid rgba(70,146,60,0.09); border-radius:16px;
+    padding:28px 24px; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .content-section.alt .feature-card{ background:var(--ivory); }
+  .feature-card:hover{ transform:translateY(-4px); box-shadow:0 14px 28px rgba(47,107,39,0.08); }
+  .feature-icon{
+    width:44px; height:44px; border-radius:50%; background:rgba(70,146,60,0.14);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .feature-icon svg{ width:22px; height:22px; }
+  .feature-card h3{
+    font-family:'Jost',sans-serif; font-weight:600; font-size:15.5px;
+    color:var(--maroon); margin-bottom:8px; letter-spacing:.2px;
+  }
+  .feature-card p{
+    font-family:'Jost',sans-serif; font-size:13.5px; line-height:1.6;
+    color:rgba(35,19,19,0.68);
+  }
+  .page-hero-cta{
+    margin-top:30px;
+  }
+  .page-hero-cta .btn-primary{
+    box-shadow:0 12px 26px rgba(70,146,60,0.3);
+  }
+
+  /* ================= ASSESSMENT FORM ================= */
+  .consult-form{
+    max-width:820px;
+    margin:0 auto;
+    background:var(--ivory);
+    border:1px solid rgba(70,146,60,0.15);
+    border-radius:6px;
+    padding:44px;
+  }
+  .content-section.alt .consult-form{ background:#fff; }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .form-row.single{ grid-template-columns:1fr; }
+  .form-field{ display:flex; flex-direction:column; gap:8px; }
+  .form-field label{
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--maroon-deep);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea{
+    font-family:'Jost', sans-serif;
+    font-size:14.5px;
+    color:var(--charcoal);
+    background:var(--ivory);
+    border:1px solid rgba(70,146,60,0.28);
+    border-radius:3px;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .content-section.alt .form-field input,
+  .content-section.alt .form-field select,
+  .content-section.alt .form-field textarea{ background:var(--cream); }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus{
+    border-color:var(--light-green);
+    box-shadow:0 0 0 3px rgba(70,146,60,0.15);
+  }
+  .form-field textarea{ resize:vertical; min-height:110px; font-family:'Jost', sans-serif; }
+  .form-submit{
+    display:inline-block;
+    margin-top:8px;
+    padding:15px 42px;
+    border:none;
+    border-radius:2px;
+    background:var(--light-green);
+    color:#fff;
+    font-family:'Jost', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background .25s ease, transform .25s ease, box-shadow .25s ease;
+    box-shadow:0 12px 26px rgba(70,146,60,0.3);
+  }
+  .form-submit:hover{ background:var(--maroon-deep); transform:translateY(-3px); }
+  .form-note{
+    font-size:12.5px;
+    color:rgba(35,19,19,0.55);
+    margin-top:14px;
+  }
+  .open-form-btn{
+    display:inline-block;
+    margin:8px auto 0;
+    padding:16px 40px;
+    border:none;
+    border-radius:2px;
+    background:var(--light-green);
+    color:#fff;
+    font-family:'Jost', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background .25s ease, transform .25s ease, box-shadow .25s ease;
+    box-shadow:0 12px 26px rgba(70,146,60,0.3);
+  }
+  .open-form-btn:hover{ background:var(--maroon-deep); transform:translateY(-3px); }
+  .open-form-wrap{ text-align:center; margin-top:40px; }
+
+  /* ================= FORM MODAL ================= */
+  .form-modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:rgba(35,19,19,0.55);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .form-modal-overlay.open{ display:flex; }
+  .form-modal{
+    position:relative;
+    width:100%;
+    max-width:820px;
+    max-height:88vh;
+    overflow-y:auto;
+    background:var(--ivory);
+    border-radius:8px;
+    padding:44px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.35);
+  }
+  .form-modal-close{
+    position:absolute;
+    top:18px; right:18px;
+    width:34px; height:34px;
+    border:none;
+    border-radius:50%;
+    background:var(--cream);
+    color:var(--maroon-deep);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .2s ease;
+  }
+  .form-modal-close:hover{ background:rgba(70,146,60,0.2); }
+  .form-modal h3{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--maroon-deep);
+    margin-bottom:6px;
+  }
+  .form-modal .form-modal-sub{
+    font-size:13.5px;
+    color:rgba(35,19,19,0.65);
+    margin-bottom:26px;
+  }
+  .form-modal .consult-form{
+    padding:0;
+    border:none;
+    background:transparent;
+    max-width:none;
+  }
+
+  @media (max-width:640px){
+    .content-section{ padding:56px 22px; }
+    .page-hero{ padding:130px 22px 50px; }
+    .form-row{ grid-template-columns:1fr; }
+    .consult-form{ padding:30px 22px; }
+  }
+</style>
+<nav class="site-nav">
+  <a href="#" class="logo">HAPPY <span>WELLNESS HUB</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-dropdown">
+      <button type="button" class="nav-dropdown-btn" data-dd="resources" aria-expanded="false">
+        Wellness Resources
+        <svg class="nav-dd-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dropdown-panel" data-dd-panel="resources">
+        <a href="wellness-resources.html#diet-plans">Diet Plans</a>
+        <a href="wellness-resources.html#kitchen-healing">Kitchen Healing</a>
+        <a href="wellness-resources.html#lifestyle">Lifestyle</a>
+      </div>
+    </li>
+
+    <li class="nav-dropdown">
+      <button type="button" class="nav-dropdown-btn" data-dd="healing" aria-expanded="false">
+        Healing
+        <svg class="nav-dd-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dropdown-panel" data-dd-panel="healing">
+        <a href="healing.html#naturopathy">Naturopathy</a>
+        <a href="healing.html#ayurveda">Ayurveda</a>
+        <a href="healing.html#homeopathy">Homeopathy</a>
+        <a href="healing.html#organic-cleansing">Organic Cleansing</a>
+      </div>
+    </li>
+
+    <li class="nav-dropdown">
+      <button type="button" class="nav-dropdown-btn" data-dd="consultation" aria-expanded="false">
+        Consultation
+        <svg class="nav-dd-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dropdown-panel" data-dd-panel="consultation">
+        <a href="healing-consultation.html#book-appointment">Book Appointment</a>
+        <a href="healing-consultation.html#assessment-form">Assessment Form</a>
+        <a href="healing-consultation.html#online-consultation">Online Consultation</a>
+        <a href="healing-consultation.html#health-history">Health History</a>
+        <a href="healing-consultation.html#calendar-booking">Calendar Booking</a>
+      </div>
+    </li>
+
+    <li class="nav-dropdown">
+      <button type="button" class="nav-dropdown-btn" data-dd="programs" aria-expanded="false">
+        Programs
+        <svg class="nav-dd-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dropdown-panel" data-dd-panel="programs">
+        <a href="programs.html#organic-cleanse-program">Organic Cleanse Program</a>
+        <a href="programs.html#nutrition-diet-program">Nutrition &amp; Diet Program</a>
+        <a href="programs.html#customized-wellness-program">Customized Wellness Program</a>
+        <a href="programs.html#disease-reversal-program">Disease Reversal Program</a>
+      </div>
+    </li>
+
+    <li class="nav-dropdown">
+      <button type="button" class="nav-dropdown-btn" data-dd="elements" aria-expanded="false">
+        Five Elements
+        <svg class="nav-dd-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dropdown-panel" data-dd-panel="elements">
+        <a href="five-elements.html#earth">Earth</a>
+        <a href="five-elements.html#water">Water</a>
+        <a href="five-elements.html#fire">Fire</a>
+        <a href="five-elements.html#air">Air</a>
+        <a href="five-elements.html#ether">Ether</a>
+      </div>
+    </li>
+
+    <li><a href="healing-consultation.html#book-appointment" class="nav-cta">Book a Consultation</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.nav-dropdown-btn');
+
+  function closeAll(except){
+    buttons.forEach(function(btn){
+      if(btn === except) return;
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded','false');
+      var panel = btn.parentElement.querySelector('.nav-dropdown-panel');
+      if(panel) panel.classList.remove('is-open');
+    });
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var panel = btn.parentElement.querySelector('.nav-dropdown-panel');
+      var isOpen = btn.classList.contains('is-open');
+      closeAll(isOpen ? null : btn);
+      btn.classList.toggle('is-open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      if(panel) panel.classList.toggle('is-open', !isOpen);
+    });
+  });
+
+  document.addEventListener('click', function(){ closeAll(); });
+
+  document.querySelectorAll('.nav-dropdown-panel a').forEach(function(a){
+    a.addEventListener('click', function(){
+      closeAll();
+      var navLinks = document.getElementById('navLinks');
+      if(navLinks) navLinks.classList.remove('open');
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAll();
+  });
+})();
+
+document.addEventListener('DOMContentLoaded', function(){
+var assessmentForm = document.getElementById('healingAssessmentForm');
+var assessmentModal = document.getElementById('assessmentModalOverlay');
+var openAssessmentBtn = document.getElementById('openAssessmentBtn');
+var closeAssessmentBtn = document.getElementById('closeAssessmentBtn');
+
+function openAssessmentModal(){
+  if(assessmentModal){
+    assessmentModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeAssessmentModal(){
+  if(assessmentModal){
+    assessmentModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+if(openAssessmentBtn) openAssessmentBtn.addEventListener('click', openAssessmentModal);
+if(closeAssessmentBtn) closeAssessmentBtn.addEventListener('click', closeAssessmentModal);
+if(assessmentModal){
+  assessmentModal.addEventListener('click', function(e){
+    if(e.target === assessmentModal) closeAssessmentModal();
+  });
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeAssessmentModal();
+});
+
+document.querySelectorAll('a[href="#assessment-form"]').forEach(function(a){
+  a.addEventListener('click', function(){ setTimeout(openAssessmentModal, 400); });
+});
+
+if(assessmentForm){
+  assessmentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = assessmentForm.querySelector('.form-submit');
+    btn.textContent = 'Submitted ✓';
+    btn.disabled = true;
+    setTimeout(function(){
+      assessmentForm.reset();
+      btn.textContent = 'Submit Assessment';
+      btn.disabled = false;
+      closeAssessmentModal();
+    }, 1200);
+  });
+}
+});
+</script>
+<section class="page-hero">
+  <div class="eyebrow">Consultation</div>
+  <h1>Book Your <em>Healing Consultation</em></h1>
+  <p>Everything you need to start your consultation — from booking a slot to sharing your health history.</p>
+  <div class="page-quicknav">
+<a href="#book-appointment">Book Appointment</a>
+<a href="#assessment-form">Assessment Form</a>
+<a href="#online-consultation">Online Consultation</a>
+<a href="#health-history">Health History</a>
+<a href="#calendar-booking">Calendar Booking</a>
+  </div>
+  <div class="page-hero-cta">
+    <a href="#assessment-form" class="btn btn-primary">Start Your Consultation</a>
+  </div>
+</section>
+<section class="content-section" id="book-appointment">
+  <div class="content-inner">
+    <div class="content-head">
+      <div class="content-eyebrow">Step One</div>
+      <h2 class="content-title">Book Appointment</h2>
+      <p class="content-desc">Reserve a one-on-one session with a practitioner suited to your health goals and preferred healing path.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="10" width="26" height="22" rx="3" stroke="#46923C" stroke-width="2"/><path d="M7 17h26M13 6v6M27 6v6" stroke="#46923C" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Choose a Practitioner</h3>
+        <p>Pick the specialist whose approach matches what you're looking for.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" stroke="#46923C" stroke-width="2"/><path d="M20 12v8l6 4" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Flexible Slots</h3>
+        <p>Morning, evening and weekend appointments available.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7l11 4v8c0 8-5 13-11 16-6-3-11-8-11-16v-8Z" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/><path d="M15 19l3.5 4L26 15" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Confirmed Instantly</h3>
+        <p>Get an immediate booking confirmation by email and SMS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="content-section alt" id="assessment-form">
+  <div class="content-inner">
+    <div class="content-head">
+      <div class="content-eyebrow">Step Two</div>
+      <h2 class="content-title">Assessment Form</h2>
+      <p class="content-desc">A short intake questionnaire so your practitioner understands your history and current concerns before you meet.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 6h13l7 7v21H11Z" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/><path d="M16 21h9M16 26h9" stroke="#46923C" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Health Questionnaire</h3>
+        <p>A few simple questions about your lifestyle and symptoms.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" stroke="#46923C" stroke-width="2"/><path d="M20 12v8l6 4" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Takes 5 Minutes</h3>
+        <p>Quick to fill in, saving time during your actual consultation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7l11 4v8c0 8-5 13-11 16-6-3-11-8-11-16v-8Z" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/><path d="M15 19l3.5 4L26 15" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Kept Confidential</h3>
+        <p>Your answers are shared only with your assigned practitioner.</p>
+      </div>
+    </div>
+    <div class="open-form-wrap">
+      <button type="button" class="open-form-btn" id="openAssessmentBtn">Fill Assessment Form</button>
+    </div>
+  </div>
+</section>
+<section class="content-section" id="online-consultation">
+  <div class="content-inner">
+    <div class="content-head">
+      <div class="content-eyebrow">Step Three</div>
+      <h2 class="content-title">Online Consultation</h2>
+      <p class="content-desc">Meet your practitioner over video from anywhere, with the same depth as an in-person visit.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="12" width="20" height="16" rx="3" stroke="#46923C" stroke-width="2"/><path d="M25 17l9-4v14l-9-4" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Video Call Sessions</h3>
+        <p>Face-to-face consultations from your phone or laptop.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5h16l6 6v24H9Z" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/><path d="M25 5v6h6" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Digital Prescription</h3>
+        <p>Remedies and diet notes sent to you right after the call.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" stroke="#46923C" stroke-width="2"/><path d="M20 12v8l6 4" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>No Travel Needed</h3>
+        <p>Get expert guidance without leaving home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="content-section alt" id="health-history">
+  <div class="content-inner">
+    <div class="content-head">
+      <div class="content-eyebrow">Step Four</div>
+      <h2 class="content-title">Health History</h2>
+      <p class="content-desc">Keep your past reports, remedies and progress notes in one place, visible to you and your practitioner.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 6h13l7 7v21H11Z" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/><path d="M16 21h9M16 26h9" stroke="#46923C" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Past Records</h3>
+        <p>Upload previous reports and prescriptions for reference.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="13" stroke="#46923C" stroke-width="2"/><circle cx="20" cy="20" r="5" stroke="#46923C" stroke-width="2"/></svg></div>
+        <h3>Progress Tracking</h3>
+        <p>See how your health markers change over time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7l11 4v8c0 8-5 13-11 16-6-3-11-8-11-16v-8Z" stroke="#46923C" stroke-width="2" stroke-linejoin="round"/><path d="M15 19l3.5 4L26 15" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Private &amp; Secure</h3>
+        <p>Your records stay accessible only to you and your care team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="content-section" id="calendar-booking">
+  <div class="content-inner">
+    <div class="content-head">
+      <div class="content-eyebrow">Step Five</div>
+      <h2 class="content-title">Calendar Booking</h2>
+      <p class="content-desc">Pick a slot that fits your week, with reminders sent automatically so you never miss a session.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="10" width="26" height="22" rx="3" stroke="#46923C" stroke-width="2"/><path d="M7 17h26M13 6v6M27 6v6" stroke="#46923C" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Live Availability</h3>
+        <p>See real practitioner availability before you book.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" stroke="#46923C" stroke-width="2"/><path d="M20 12v8l6 4" stroke="#46923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Automatic Reminders</h3>
+        <p>Email and SMS reminders ahead of every appointment.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="13" stroke="#46923C" stroke-width="2"/><circle cx="20" cy="20" r="5" stroke="#46923C" stroke-width="2"/></svg></div>
+        <h3>Easy Rescheduling</h3>
+        <p>Move or cancel a session in a couple of taps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="form-modal-overlay" id="assessmentModalOverlay">
+  <div class="form-modal">
+    <button type="button" class="form-modal-close" id="closeAssessmentBtn" aria-label="Close">&times;</button>
+    <h3>Assessment Form</h3>
+    <p class="form-modal-sub">A short intake questionnaire so your practitioner understands your history and current concerns before you meet.</p>
+    <form class="consult-form" id="healingAssessmentForm">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="af-name">Full Name</label>
+          <input type="text" id="af-name" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="form-field">
+          <label for="af-age">Age</label>
+          <input type="number" id="af-age" name="age" min="1" max="120" placeholder="Your age" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="af-email">Email</label>
+          <input type="email" id="af-email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-field">
+          <label for="af-phone">Phone</label>
+          <input type="tel" id="af-phone" name="phone" placeholder="+91 00000 00000" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="af-mode">Preferred Consultation Mode</label>
+          <select id="af-mode" name="mode" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="online">Online (Video Call)</option>
+            <option value="in-person">In-Person</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="af-concern">Primary Health Concern</label>
+          <select id="af-concern" name="concern" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="digestion">Digestion</option>
+            <option value="stress">Stress &amp; Sleep</option>
+            <option value="weight">Weight Management</option>
+            <option value="chronic">Chronic Condition</option>
+            <option value="general">General Wellness</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-field">
+          <label for="af-history">Health History &amp; Current Symptoms</label>
+          <textarea id="af-history" name="history" placeholder="Briefly describe your health history, current symptoms and any ongoing treatment"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="form-submit">Submit Assessment</button>
+      <p class="form-note">Your answers are kept confidential and shared only with your assigned practitioner.</p>
+    </form>
+  </div>
+</div>
+<footer class="site-footer" id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Happy Wellness Hub</span>
+      <p>Nature. Balance. Longevity. Wellness. Personalised programmes combining Naturopathy, Ayurveda, Homeopathy, Nutrition and Lifestyle Medicine.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 19c.6-2 1.2-4.3 1.7-6.3M12 12c-.4-1.7.2-3.4 2-3.4 1.4 0 2.2 1 2.2 2.3 0 1.4-.9 3.5-1.4 4.5-.4.9.2 1.7 1.2 1.7 1.4 0 2.5-1.5 2.5-3.6 0-1.9-1.4-3.5-3.9-3.5"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4.3-2.5z" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#philosophy">Our Philosophy</a></li>
+        <li><a href="#philosophy">Why Choose Us</a></li>
+        <li><a href="#pathway">Our Approach</a></li>
+        <li><a href="#testimonials">Wellness Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html#customized-wellness-program">Yoga Wellness</a></li>
+        <li><a href="programs.html#organic-cleanse-program">Breath Work</a></li>
+        <li><a href="healing.html#naturopathy">Natural Healing</a></li>
+        <li><a href="healing.html#organic-cleansing">Organ Detox</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="healing-consultation.html#book-appointment">Book a Consultation</a></li>
+        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+        <li><a href="mailto:hello@happywellnesshub.com">hello@happywellnesshub.com</a></li>
+        <li><span style="color:rgba(46,74,46,0.78);">Ahmedabad, Gujarat</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Happy Wellness Hub. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> &nbsp;•&nbsp; <a href="#">Terms of Service</a></span>
+  </div>
+</footer>
+</body>
+</html>
